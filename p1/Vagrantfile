@@ -5,7 +5,10 @@ settings = YAML.safe_load(File.read(settings_path))
 
 Vagrant.configure("2") do |config|
   config.vm.box = settings.fetch("box")
-  config.vm.boot_timeout = 600 # TODO Allow up to 10 minutes for my very slow PC to delete then
+  config.vm.boot_timeout = 600
+
+  storage = File.expand_path("~/goinfre/virtualbox-vms")
+  system("VBoxManage", "setproperty", "machinefolder", storage)
 
   settings.fetch("machines").each do |machine|
     config.vm.define machine.fetch("name") do |node|
