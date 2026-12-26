@@ -1,2 +1,2 @@
-export VAGRANT_HOME="$HOME/goinfre/vagrant-home"
+export VAGRANT_HOME="~/goinfre/vagrant-home"
 vagrant up
