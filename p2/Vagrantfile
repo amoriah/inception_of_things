@@ -4,6 +4,9 @@ DEBIAN_BOX = "bento/debian-13"
 Vagrant.configure("2") do |config|
   config.vm.box = DEBIAN_BOX
 
+  storage = File.expand_path("~/goinfre/virtualbox-vms")
+  system("VBoxManage", "setproperty", "machinefolder", storage)
+
   config.vm.define "#{TEAM_LOGIN}S" do |server|
     server.vm.hostname = "#{TEAM_LOGIN}S"
 
