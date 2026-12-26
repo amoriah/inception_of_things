@@ -42,6 +42,7 @@ clean memory:
 rm -rf ~/.vagrant.d/tmp/*
 rm -rf ~/.cache/*
 rm -rf ~/.local/share/Trash/*
+rm -rf ~/.var/app/*/cache/*
 
 VBoxManage list vms
 VBoxManage unregistervm <имя> --delete
