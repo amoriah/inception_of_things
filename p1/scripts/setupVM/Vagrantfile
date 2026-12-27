@@ -3,14 +3,15 @@ UBUNTU_BOX = "bento/ubuntu-24.04"
 
 Vagrant.configure("2") do |config|
   config.vm.box = UBUNTU_BOX
+  config.vm.boot_timeout = 600
 
-  storage = File.expand_path("~/goinfre/virtualbox-vms")
+  storage = File.expand_path("/goinfre/amoriah/virtualbox-vms")
   system("VBoxManage", "setproperty", "machinefolder", storage)
 
   config.vm.network "private_network", ip: "192.168.58.10"
 
   config.vm.provider "virtualbox" do |v|
-    v.name   = "#{TEAM_LOGIN}"
+    v.name   = TEAM_LOGIN
     v.cpus   = 4
     v.memory = 8192
     v.gui    = true
@@ -19,5 +20,5 @@ Vagrant.configure("2") do |config|
     v.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
   end
 
-   config.vm.provision "shell", path: "bootstrap.sh"
+  config.vm.provision "shell", path: "bootstrap.sh"
 end
