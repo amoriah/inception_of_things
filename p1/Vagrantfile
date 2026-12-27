@@ -7,8 +7,8 @@ Vagrant.configure("2") do |config|
   config.vm.box = settings.fetch("box")
   config.vm.boot_timeout = 600
 
-  storage = File.expand_path("~/goinfre/virtualbox-vms")
-  system("VBoxManage", "setproperty", "machinefolder", storage)
+  # storage = File.expand_path("~/goinfre/virtualbox-vms")
+  # system("VBoxManage", "setproperty", "machinefolder", storage)
 
   settings.fetch("machines").each do |machine|
     config.vm.define machine.fetch("name") do |node|
