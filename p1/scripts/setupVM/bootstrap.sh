@@ -1,23 +1,34 @@
 #!/bin/bash
+set -e
 export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
-apt-get install -y curl git gnupg ca-certificates virtualbox
+apt-get -y upgrade
 
-# Vagrant from the HashiCorp repository
-wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
-sudo apt update && sudo apt install vagrant
-
-
-# Auto-login to the desktop for the vagrant user
-mkdir -p /etc/lightdm/lightdm.conf.d
-cat > /etc/lightdm/lightdm.conf.d/50-autologin.conf <<EOF
-[Seat:*]
-autologin-user=vagrant
-autologin-session=xfce
-EOF
-
+apt-get install -y xorg xfce4 xfce4-goodies lightdm lightdm-gtk-greeter firefox
+echo /usr/sbin/lightdm > /etc/X11/default-display-manager
 systemctl set-default graphical.target
+systemctl enable lightdm
 
-echo "Done. Reboot: vagrant reload"
+apt-get install -y git curl build-essential dkms linux-headers-$(uname -r) \
+  cloud-guest-utils docker.io virtualbox
+
+if ! id rtire >/dev/null 2>&1; then
+  useradd -m -s /bin/bash -G sudo,docker rtire
+  echo "rtire:rtire" | chpasswd
+fi
+
+curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+  > /etc/apt/sources.list.d/hashicorp.list
+apt-get update && apt-get install -y vagrant
+usermod -aG vboxusers rtire
+
+ROOT_DEV=$(findmnt -n -o SOURCE /)
+if [[ "$ROOT_DEV" == /dev/mapper/* ]]; then
+  lvextend -r -l +100%FREE "$ROOT_DEV" || true
+else
+  PART=$(basename "$ROOT_DEV"); DISK=${PART%%[0-9]*}
+  growpart "/dev/$DISK" "${PART#$DISK}" || true
+  resize2fs "$ROOT_DEV" || true
+fi
