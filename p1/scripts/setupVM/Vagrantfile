@@ -7,21 +7,26 @@ Vagrant.configure("2") do |config|
   storage = File.expand_path("~/goinfre/virtualbox-vms")
   system("VBoxManage", "setproperty", "machinefolder", storage)
 
-  config.vm.disk :disk, size: "30GB", primary: true
+  config.vm.define "#{TEAM_LOGIN}" do |v|
+    v.vm.hostname = "#{TEAM_LOGIN}"
 
-  config.vm.network "private_network", ip: "192.168.58.10"
+    v.vm.network "private_network", ip: "192.168.58.10"
 
-  config.vm.provider "virtualbox" do |v|
-    v.name   = "#{TEAM_LOGIN}"
-    v.cpus   = 4
-    v.memory = 8192
-    v.gui    = true
-    v.customize ["modifyvm", :id, "--nested-hw-virt", "on"]
-    v.customize ["modifyvm", :id, "--vram", "128"]
-    v.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
-    v.customize ["modifyvm", :id, "--clipboard-mode", "bidirectional"]
+    v.vm.disk :disk, size: "30GB", primary: true
+
+    v.vm.provider "virtualbox" do |vb|
+      vb.name   = "#{TEAM_LOGIN}"
+      vb.cpus   = 6
+      vb.memory = 10240
+      vb.gui    = true
+      vb.customize ["modifyvm", :id, "--nested-hw-virt", "on"]
+      vb.customize ["modifyvm", :id, "--paravirt-provider", "none"]
+      vb.customize ["modifyvm", :id, "--vram", "128"]
+      vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+      vb.customize ["modifyvm", :id, "--clipboard-mode", "bidirectional"]
+    end
+
+    v.vm.provision "shell", path: "bootstrap.sh"
+    v.vm.provision "shell", inline: "echo rebooting", reboot: true
   end
-
-   config.vm.provision "shell", path: "bootstrap.sh"
-   config.vm.provision "shell", inline: "echo rebooting", reboot: true
 end
