@@ -16,8 +16,8 @@ Vagrant.configure("2") do |config|
 
     v.vm.provider "virtualbox" do |vb|
       vb.name   = "#{TEAM_LOGIN}"
-      vb.cpus   = 6
-      vb.memory = 10240
+      vb.cpus   = 8
+      vb.memory = 12288
       # vb.gui    = true
       vb.gui = ENV["GUI"] == "1"
       vb.customize ["modifyvm", :id, "--nested-hw-virt", "on"]
@@ -28,6 +28,6 @@ Vagrant.configure("2") do |config|
     end
 
     v.vm.provision "shell", path: "bootstrap.sh"
-    v.vm.provision "shell", inline: "echo rebooting", reboot: true
+    v.vm.provision "reboot", type: "shell", inline: "echo Rebooting", reboot: true
   end
 end

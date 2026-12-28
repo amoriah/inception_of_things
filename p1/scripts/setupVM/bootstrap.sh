@@ -10,7 +10,7 @@ apt-get update
 
 systemctl set-default multi-user.target
 
-apt-get install -y git curl linux-headers-$(uname -r) docker.io virtualbox
+apt-get install -y git curl wget gpg lsb-release dkms build-essential linux-headers-$(uname -r) docker.io virtualbox
 
 sudo -u vagrant bash -c '[ -d ~/iot ] || git clone https://github.com/amoriah/inception_of_things.git ~/iot'
 
