@@ -4,9 +4,11 @@ export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
 
-apt-get install -y xorg xfce4 lightdm lightdm-gtk-greeter firefox
+# apt-get install -y xorg xfce4 lightdm lightdm-gtk-greeter firefox
 
-systemctl set-default graphical.target
+# systemctl set-default graphical.target
+
+systemctl set-default multi-user.target
 
 apt-get install -y git curl linux-headers-$(uname -r) docker.io virtualbox
 
