@@ -26,10 +26,10 @@ metadata:
   name: app1
 spec:
   selector:
-    app: app1          # должно совпадать с labels пода выше
+    app: app1
   ports:
-    - port: 80         # порт Service внутри кластера
-      targetPort: 8080   # порт контейнера (containerPort)
+    - port: 80
+      targetPort: 8080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -39,7 +39,7 @@ spec:
   selector:
     matchLabels:
       app: app2
-  replicas: 3                  # требование сабджекта
+  replicas: 3
   template:
     metadata:
       labels:
@@ -102,7 +102,6 @@ kind: Ingress
 metadata:
   name: apps-ingress
 spec:
-  # Всё, что не подошло под правила ниже, уходит в app3
   rules:
     - host: app1.com
       http:
@@ -124,7 +123,7 @@ spec:
                 name: app2
                 port:
                   number: 80
-    - http:                        # без host: подходит всем остальным
+    - http:
         paths:
           - path: /
             pathType: Prefix
