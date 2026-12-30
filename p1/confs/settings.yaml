@@ -1,0 +1,14 @@
+box: "bento/debian-13"
+
+machines:
+  - name: "rtireS"
+    ip: "192.168.56.110"
+    role: "server"
+    cpus: 2
+    memory: 2048
+
+  - name: "rtireSW"
+    ip: "192.168.56.111"
+    role: "agent"
+    cpus: 1
+    memory: 512
